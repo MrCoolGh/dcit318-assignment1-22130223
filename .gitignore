@@ -1,0 +1,20 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# JetBrains Rider
+.idea/
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+
+# Others
+*.log
