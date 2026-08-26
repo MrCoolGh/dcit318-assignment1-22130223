@@ -1,25 +1,40 @@
 using System;
 
-class Program
+namespace TicketPriceCalculator
 {
-    static void Main()
+    class Program
     {
-        Console.WriteLine("Ticket Price Calculator");
-        int age;
-        while (true)
+        static void Main()
         {
-            Console.Write("Enter your age: ");
-            var input = Console.ReadLine();
-            if (int.TryParse(input, out age) && age >= 0)
-                break;
-            Console.WriteLine("Invalid input. Please enter a non-negative integer.");
+            Console.WriteLine("Ticket Price Calculator");
+
+            int age = ReadAge();
+
+            const int fullPrice = 10;
+            const int discounted = 7;
+
+            int price = (age >= 65 || age <= 12) ? discounted : fullPrice;
+
+            Console.WriteLine($"Age: {age} => Ticket price: GHC{price}");
         }
 
-        const int fullPrice = 10;
-        const int discounted = 7;
+        static int ReadAge()
+        {
+            while (true)
+            {
+                Console.Write("Enter your age: ");
+                string? input = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    Console.WriteLine("Input was empty. Please enter a value.");
+                    continue;
+                }
 
-        int price = (age >= 65 || age <= 12) ? discounted : fullPrice;
+                if (int.TryParse(input.Trim(), out int age) && age >= 0)
+                    return age;
 
-        Console.WriteLine($"Age: {age} => Ticket price: GHC{price}");
+                Console.WriteLine("Invalid input. Please enter a non-negative integer for age.");
+            }
+        }
     }
 }
