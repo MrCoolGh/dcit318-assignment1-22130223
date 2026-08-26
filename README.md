@@ -12,4 +12,3 @@ Each project is a standalone .NET console app. To run them locally, install the 
 - dotnet run --project TicketPriceCalculator
 - dotnet run --project TriangleTypeIdentifier
 
-Commit/branch strategy: keep each task in its own branch/commit when preparing submission.
